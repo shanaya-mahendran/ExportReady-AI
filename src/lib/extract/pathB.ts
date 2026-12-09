@@ -235,6 +235,41 @@ export async function extractPdfPages(pdfBytes: Uint8Array): Promise<PdfTextPage
   return pages;
 }
 
-export async function extractPathB(pdfBytes: Uint8Array): Promise<PathBClaim[]> {
-  return parsePathBText(await extractPdfPages(pdfBytes));
+async function ocrImageBytes(bytes: Uint8Array): Promise<string> {
+  const os = await import("node:os");
+  const { createWorker } = await import("tesseract.js");
+  const worker = await createWorker("eng", undefined, {
+    cachePath: os.tmpdir(),
+  });
+  try {
+    const result = await worker.recognize(Buffer.from(bytes));
+    return result.data.text ?? "";
+  } finally {
+    await worker.terminate();
+  }
+}
+
+/** Reads the text of an image (PNG/JPEG) via OCR. */
+export async function extractImagePage(bytes: Uint8Array): Promise<PdfTextPage[]> {
+  const text = (await ocrImageBytes(bytes)).replace(/\s+/g, " ").trim();
+  return [{ page: 1, text }];
+}
+
+/** Reads the text layer of every page, with OCR as a fallback. Handles PDFs and images. */
+export async function extractDocumentPages(
+  bytes: Uint8Array,
+  mimeType = "application/pdf",
+): Promise<PdfTextPage[]> {
+  if (mimeType.startsWith("image/")) {
+    return extractImagePage(bytes);
+  }
+  return extractPdfPages(bytes);
+}
+
+export async function extractPathB(
+  bytes: Uint8Array,
+  mimeType = "application/pdf",
+): Promise<PathBClaim[]> {
+  const pages = await extractDocumentPages(bytes, mimeType);
+  return parsePathBText(pages);
 }

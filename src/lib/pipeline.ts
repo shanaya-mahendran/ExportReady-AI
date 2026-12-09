@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { getModelConfig } from "./config";
 import { extractDocument, extractionToClaims } from "./ai/gemini";
 import { explainIssue } from "./ai/explain";
-import { extractPathB, extractPdfPages } from "./extract/pathB";
+import { extractPathB, extractDocumentPages } from "./extract/pathB";
 import { canonicalValue, mergeClaims, type LedgerClaim } from "./extract/merge";
 import { exportRules, type RuleContext } from "./rules/rules";
 import { createDiscrepancyRecord, groupIssues, type RoutingClaim } from "./rules/route";
@@ -17,6 +17,7 @@ export interface PipelineDocument {
   storage_path: string;
   doc_type: string;
   sha256: string | null;
+  mimeType?: string;
 }
 
 export interface PipelineResult {
@@ -58,6 +59,15 @@ export async function processDocument(
     if (download.error) throw new Error(download.error.message);
     const bytes = new Uint8Array(await download.data.arrayBuffer());
 
+    const mimeType =
+      document.mimeType ??
+      (document.storage_path.toLowerCase().endsWith(".png")
+        ? "image/png"
+        : document.storage_path.toLowerCase().endsWith(".jpg") ||
+            document.storage_path.toLowerCase().endsWith(".jpeg")
+          ? "image/jpeg"
+          : "application/pdf");
+
     const sha256 = createHash("sha256").update(bytes).digest("hex");
     await supabase
       .from("documents")
@@ -65,7 +75,7 @@ export async function processDocument(
       .eq("id", document.id)
       .eq("organisation_id", document.organisation_id);
 
-    const pages = await extractPdfPages(bytes);
+    const pages = await extractDocumentPages(bytes, mimeType);
     await supabase
       .from("documents")
       .update({ page_count: pages.length })
@@ -87,7 +97,7 @@ export async function processDocument(
       );
     }
 
-    const pathB = await extractPathB(bytes);
+    const pathB = await extractPathB(bytes, mimeType);
     const claimsB: LedgerClaim[] = pathB.map((claim) => ({
       organisation_id: document.organisation_id,
       shipment_id: document.shipment_id,
@@ -107,7 +117,7 @@ export async function processDocument(
 
     let claimsA: LedgerClaim[] = [];
     if (hasGeminiModel()) {
-      const outcome = await extractDocument(bytes, "application/pdf");
+      const outcome = await extractDocument(bytes, mimeType);
       if (outcome.status === "ok") {
         claimsA = extractionToClaims(outcome.data, outcome.model_id, {
           shipment_id: document.shipment_id,
