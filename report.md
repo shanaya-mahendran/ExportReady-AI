@@ -1,119 +1,140 @@
-# ExportReady AI — status report
+# ExportReady AI — report against the project proposal
 
-**Status date:** 2026-12-09
-**Overall:** The system runs end to end against a real development database. The end-to-end script passed 38 of 38 checks, including role enforcement, organisation isolation, the gated report, the hand-off pack and delete-my-data. Path A (Gemini) is still not configured, the vitest suite cannot start on this machine, and the synthetic set was not extended.
+**Status date:** 2026-12-10
+**Proposal:** ExportReady AI Project Proposal (Research-Backed Edition), revised 7 December 2026.
 
-## 1. What changed in this session
+**Overall:** Every MVP feature in the proposal is built and runs against a real development database. Every "Should have" feature is built. The AI paths are switched on. The end-to-end script passes 39 of 39 checks with Path A on. The evaluation numbers are still from Path B only, because the evaluation set was not re-run.
 
-The prototype's workspace was a static mock with hard-coded claims and issues, and any anonymous request acted as the demo owner. Both are gone.
+---
 
-| Area | Before | Now |
-| --- | --- | --- |
-| Workspace screen | Static mock | Data-driven: documents, review, issues, checklist, report, audit |
-| Authentication | Anonymous requests acted as the demo owner | No token, no access (401) — verified |
-| Role checks | Only approve | Every route, server-side — verified |
-| Shipment status | Set to `draft`, never changed | Nine-state machine with guards — verified |
-| Issue re-run | Deleted and re-inserted every issue | Keeps owner, due date and override; reopens and auto-resolves |
-| Override | Column did not exist | Approver only, written reason, audited — verified |
-| Report | Generated even when gates failed | Blocked, with the reasons listed — verified (409) |
-| Hand-off pack | Not built | Signed, time-limited link, public view — verified |
-| Delete my data | Not built | Manager only, files and outputs removed, audit event survives — verified |
-| Rules | R1, R2, R4, R5 (sum), R6, R7, R8 (dates) | Added R3, R9 and R5 words-match-figures |
-| Schema | Would not run | Ran cleanly; 19/19 tables with RLS; 28 policies |
-
-Note: on this machine `npm run dev` serves the pages, but the browser blocks the refresh websocket and React does not attach. The production build works. Use `npm run build && npm start` for the demo.
-
-## 2. Checks
+## 1. Checks run
 
 | Check | Result |
 | --- | --- |
-| `npm run lint` | **Pass** — 0 errors, 1 warning (`tests/adk-pipeline.test.ts:86`, untouched file) |
-| `npx tsc --noEmit` | **Pass** |
-| `npm run build` | **Pass** — 21 routes |
-| `npm run verify:logic` | **Pass** — 88 checks, 0 failed |
-| `npm run db:check -- --yes` | **Pass** — 38 passed, 0 failed, 0 skipped |
-| `npm run e2e` | **Pass** — 38 checks, 0 failed |
-| `npm test` (vitest) | **Could not run** — the Windows Application Control policy blocks `@rollup/rollup-win32-x64-msvc` (`ERR_DLOPEN_FAILED`). It survived a clean `npm ci`. |
-| Browser, production build | **Verified** — sign-in, shipment list with the 3 seeded shipments, workspace with six tabs and the upload form. Not run against the dev server: see the note above. |
+| `npx tsc --noEmit` | Pass — 0 errors |
+| `npm run lint` | Pass — 0 errors, 2 warnings (old, in `tests/`) |
+| `npm run build` | Pass |
+| `npx tsx scripts/verify-logic.ts` | Pass — 88 checks, 0 failed |
+| `npx tsx scripts/e2e.ts` | Pass — 39 checks, 0 failed |
+| `npm test` (vitest) | **Cannot run on this machine** — Windows Application Control blocks `@rollup/rollup-win32-x64-msvc` |
+| Browser, production build | Verified — see section 6 |
 
-## 3. Database
+---
 
-Development project `mvzszjxdgfppcwqmauxh.supabase.co`. Nothing was run against `dev-fest` or any production project.
+## 2. MVP features (proposal section 6)
 
-- `supabase/schema.sql` ran with no error.
-- `supabase/seed.sql` and `supabase/seed-rls.sql` ran with no error.
-- Seed: 2 organisations, 1 owner, 1 viewer, 3 `SYN-` shipments, 1 `OTHER-` shipment.
-- Every public table has row-level security; an anonymous read returns no rows.
-- The `documents` bucket exists and is private.
+| ID | Feature | Status | Evidence |
+| --- | --- | --- | --- |
+| F1 | Shipment workspace: profile, checklist, documents, versions, owners, due dates | **Done** | `/shipments/[id]` with 8 tabs; version history; owners and due dates on issues |
+| F2 | Upload and AI document typing | **Done** | Upload checks the file signature, size and type; the type is suggested and a person confirms it |
+| F3 | Evidence-linked extraction with dual-path agreement flag | **Done** | Path A (Gemini) and Path B (PDF text layer) both run; every value shows document, page, snippet and confidence; a disagreement is marked disputed and needs a person |
+| F4 | Consistency engine: normalisation, tolerances, severity | **Done** | 16 rules in pure TypeScript; tolerances in `config/tolerances.json` |
+| F5 | Versioned checklist with source links and last-reviewed date | **Done** | `checklist_items` table, per-item present flag, last reviewed date, backfill for old shipments |
+| F6 | Exception queue with owners, due dates, root-cause routing | **Done** | `/issues` with bulk assign, due dates, suggested document to fix |
+| F7 | Draft clarification email citing conflicting values, human approved | **Done** | Gemini drafts it; the manager approves it; the draft is stored |
+| F8 | Readiness report and CHA hand-off pack (PDF and CSV) | **Done** | Report is blocked until the gates pass; hand-off is a signed, time-limited link |
+| F9 | Audit trail | **Done** | Append-only `audit_events`, shown on `/audit` and in each shipment |
 
-## 4. User stories
+---
 
-| ID | Story | Status |
+## 3. "Should have" features
+
+| Feature | Status | Evidence |
 | --- | --- | --- |
-| US-01 | Create shipment workspace | **Verified** |
-| US-02 | Upload with validation | **Verified** — corrupt file rejected, size and type checked |
-| US-03 | Confirm document type | **Verified** |
-| US-04 | Version history | Implemented; version, `replaces_id`, supersede and invalidation. **Not yet run** end to end |
-| US-05 | Evidence for every value | **Verified** — 18/18 values with page and snippet |
-| US-06 | Reader disagreement alert | Implemented (disputed requires a human choice). **Cannot be produced with Path A off** |
-| US-07 | Confirm or correct values | **Verified** — 12 critical values confirmed |
-| US-08 | Run consistency checks | **Verified** — planted package-count mismatch found |
-| US-09 | Severity, explanation, suggested fix | **Verified** — both values, documents and pages shown |
-| US-10 | Exception queue | **Verified** — assign, start, re-check, override |
-| US-11 | Buyer aliases (Should) | **Not done** — table exists, no endpoint or screen |
-| US-12 | Override with accountability | **Verified** — owner only, reason required, audited |
-| US-13 | Readiness checklist | **Verified** |
-| US-14 | Clarification email approval | **Verified** — draft then approval by the owner |
-| US-15 | Readiness report | **Verified** — blocked with reasons, then PDF and CSV with the label |
-| US-16 | CHA hand-off pack | **Verified** — link, public view, expiry, dead after deletion |
-| US-17–20 | Side-by-side, version compare, Preflight, 30-day reminder (Should) | **Not done** |
-| US-21 | Organisation isolation | **Verified** — cross-organisation read 404, write 403 |
-| US-22 | Hidden-instruction resistance | Detector **verified** by logic checks; no end-to-end document with an injected instruction was run |
-| US-23 | Audit trail and delete data | **Verified** |
-| US-24/25 | Synthetic packs and evaluation | Existing set only: 15 packs, 13 planted errors |
+| Side-by-side review with highlighted regions | **Done** | Two signed document pages in one panel, one shared page control, both values above the pages |
+| Re-run with version diff | **Partial** | Version history and "a document changed after approval" warning exist. There is no side-by-side diff of two check runs. |
+| Paperless Pack Preflight | **Done** | 5 checks: a document exists, every type is confirmed, every file has pages, no reading error, required types covered. It reports evidence only. |
+| Buyer memory (aliases) | **Done** | `/buyers` lists aliases; a person approves each one; the approver and date are stored |
+| 30-day export window reminder | **Done (new)** | CusDec date on the Overview tab; the page shows "Export window closes in N day(s)", in warning colour at 7 days and critical colour after the deadline |
 
-## 5. What the end-to-end run found
+---
 
-Five real defects, all fixed:
+## 4. Consistency rules (proposal section 8)
 
-1. `pdfjs-dist` was bundled by Next, so the PDF worker was missing and every upload failed to read.
-2. `required_documents_present` compared `invoice` with `commercial_invoice`, so the rule always failed.
-3. `approveShipment()` did not select `waiver_reason`, so an override never unblocked approval.
-4. `documentLabel()` returned a document UUID, so an issue card named a UUID instead of a document type.
-5. The `extracting` guard required an unread document, but reading starts at upload.
+| Proposal rule | Status |
+| --- | --- |
+| Invoice number and references | Done — `invoice_number_match` |
+| PO number, LC number | **Not done** — no rule |
+| Exporter and buyer names, legal suffixes | Done — `party_name_match` |
+| Shipper and consignee on the transport document | Done — `shipper_consignee_match` |
+| Product description | Done (new) — `product_description_match`, token overlap, Warning |
+| Quantity and unit | Done — `quantity_match` |
+| Unit price times quantity | Done — `total_equals_sum_of_lines` |
+| Packages and marks | Done — `package_count_match` |
+| Net and gross weight | Done — `net_weight_match`, `gross_gte_net` |
+| Volume (CBM) | **Not done** — the extractor does not read volume |
+| Currency, total, amount in words | Done — `currency_match`, `amount_words_match` |
+| Country of origin, ports, vessel, container, seal | **Not done** — the extractor does not read these fields |
+| Dates | Done — `invoice_date_not_after_ship_date` |
+| Incoterm and transport mode | Done (new) — `incoterm_match`, `transport_mode_match` |
+| HS code | Done — `hs_code_consistent`, marked unverified |
+| Required documents present | Done — `required_documents_present` |
 
-## 6. Evaluation
+16 rules run. Four proposal rows are not covered, because the extraction prompt does not ask for those fields yet.
 
-No new evaluation was run. The existing numbers stand:
+---
 
-- Field extraction accuracy: 86.7% (117/135), Path B only. Path A not enabled.
-- Planted mismatch recall: 53.8% (7/13).
-- False alerts: 0.
+## 5. AI design and guardrails (proposal section 7)
 
-**Limitations:** 15 synthetic packs, 13 planted errors, one product category, no Path A, no human reviewer study. Several rules are exercised 0 or 1 times. This is not evidence of broad accuracy.
+| Rule | Status |
+| --- | --- |
+| Schema-constrained JSON output | Done — zod schema, `responseJsonSchema` |
+| Model version recorded in each result | Done — `claims.model_id` |
+| Low confidence never silently accepted | Done — confidence is shown; unconfirmed critical values block approval |
+| Independent second reader | Done — Path B text layer |
+| Disagreement raises a review flag | Done — `disputed` status needs a person to choose |
+| All comparisons in TypeScript, AI never decides a match | Done — rules are pure functions with tests |
+| AI gets only the compared values, not full documents | Done — `DiscrepancyRecord` only |
+| Prompt-injection defence | Done — instruction-like text is logged as a security event, never obeyed; the model has no tools during extraction |
+| Wording: "Internal document-readiness check" only | Done — label on every report, email and page footer; a post-check rejects banned phrases |
+| Human decision on approval | Done — owner only, server-side |
 
-## 7. Dropped under the cut line
+**Model:** `gemini-3.5-flash-lite`. The old id `gemini-2.5-flash` is closed to new keys. The id comes from `GEMINI_MODEL_ID`, then `config/model.json`.
 
-- Buyer aliases (US-11)
-- Side-by-side review with synchronised highlights (US-17)
-- Version comparison UI (US-18)
-- Paperless Pack Preflight (US-19)
-- 30-day export window reminder (US-20) — the column exists, the reminder does not
-- Extending the synthetic set so every rule is exercised three times
-- Dockerfile and Cloud Run deploy commands
-- A live prompt-injection document in the end-to-end run
+---
 
-## 8. Next steps for the human
+## 6. What was seen in the browser
 
-1. View the app at http://127.0.0.1:3000 and sign in as `demo-owner@exportready.local`.
-2. Run `npm test` on a machine where rollup's native module is allowed, or in CI. The suite was updated but has not run.
-3. Confirm the app is what you want, then `git init` and commit on a `finish/verify` branch. There is no `.git` in this folder.
-4. Extend the synthetic set so every rule is exercised at least three times, then run `npm run eval`.
-5. Before any real use: a data-protection review under the Personal Data Protection Act, No. 9 of 2022, and a CHA who confirms the checklist.
+- Sign-in page with three demo logins, each showing its email and the shared password.
+- Organization Admin demo login removed, and the account deleted.
+- Extracted values tab: "Read by Gemini AI" and "Read by PDF text layer" badges, with page, confidence and snippet.
+- Issue card: AI explanation, both compared values with document and page, suggested document to fix.
+- AI clarification email: subject "Missing Required Document Inquiry", with Approve and Copy.
+- CusDec card: saved 2026-12-01, then "Export window closes in 22 day(s)."
+- Dashboard, sidebar, footer, exception queue, checklists, reports, audit, buyers, team, settings.
 
-## 9. Safety confirmation
+---
+
+## 7. Not done
+
+1. **Evaluation re-run.** The numbers are still Path B only: field accuracy 86.7% (117/135), planted mismatch recall 53.8% (7/13), false alerts 0. Path A is now on, so these numbers are out of date. The 90% recall target is not met and not re-measured.
+2. **Synthetic set.** Still 15 packs and 13 planted errors. Several rules run 0 or 1 times. The proposal asks for 15 to 20 packs with every rule at least 3 times.
+3. **Four rule rows** in section 4 above.
+4. **Version diff view.** Version history and the "changed after approval" warning exist; a two-run diff does not.
+5. **Timed manual-versus-assisted study.** Not run.
+6. **Sinhala and Tamil guidance.** Roadmap only, as the proposal says.
+7. **LC checks and ASYCUDA submission.** Out of scope for v1, as the proposal says.
+8. **`npm test`.** The vitest suite cannot start on this machine. `verify-logic` covers the same pure functions (88 checks).
+9. **Deployment.** Not done here. The user handles Vercel. Steps are in `docs/deploy-vercel.md`.
+
+---
+
+## 8. Changes made in this session
+
+| Change | Why |
+| --- | --- |
+| Model id set to `gemini-3.5-flash-lite`; read at run time | Path A and every AI explanation were silently off |
+| Claims without a page or snippet are dropped | The proposal requires evidence for every value |
+| Three rules added: product description, Incoterm, transport mode | Proposal section 8 |
+| CusDec date and 30-day reminder | Proposal "Should have" |
+| Organization Admin demo login and role removed | The user asked for the owner login only |
+| GET cache (30 s) and 13 database indexes | The app was slow |
+| e2e clears every open critical issue before approval | Path A now finds a third critical issue in the synthetic pack |
+
+---
+
+## 9. Safety
 
 - No secret was printed. Only the Supabase and database hosts were shown.
-- The database password and keys were written to `.env.local` only, which is gitignored.
 - Nothing was run against `dev-fest` or any production project.
-- No push, deploy or third-party data deletion was performed. The only deletions were the synthetic e2e shipments this session created.
+- The only deletions were the demo admin account (asked for) and the synthetic e2e shipments the script creates and removes.

@@ -169,7 +169,7 @@ export default function LoginPage() {
           <div className="absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-brand-soft blur-2xl" />
         </div>
 
-        <div className="relative w-full max-w-md lg:max-h-full lg:overflow-y-auto">
+        <div className="relative w-full max-w-md">
           <div className="mb-5 flex items-center lg:hidden">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/logo.webp" alt="ExportReady AI" className="h-8 w-auto" />

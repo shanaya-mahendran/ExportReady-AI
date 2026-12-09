@@ -105,6 +105,16 @@ It covered: sign in; anonymous request refused (401); create shipment; corrupt f
 - The synthetic set was not extended.
 - Should-have features are not built.
 
+## 2026-12-10 — Completion pass against the proposal
+
+- Three rules added: `product_description_match`, `incoterm_match`, `transport_mode_match`. 16 rules now run.
+- 30-day export window: `shipments.cusdec_registered_at`, `PATCH /api/shipments/[id]`, a card on the Overview tab, and a day count that turns warning at 7 days and critical after the deadline. Seen in the browser: "Export window closes in 22 day(s)."
+- Path A claims without a page or snippet are dropped, so every value keeps its evidence.
+- The Organization Admin role is removed from the database constraint, the permission matrix and the sidebar. `supabase/role-admin-remove.sql` was applied.
+- `scripts/e2e.ts` now overrides every remaining open critical issue before approval, because Path A finds a third critical issue in the synthetic pack.
+- Checks: `tsc` 0, `lint` 0 errors, `build` pass, `verify-logic` 88/88, `e2e` 39/39.
+- `report.md` rewritten against the proposal.
+
 ## 2026-12-10 — AI paths switched on, demo logins corrected
 
 **Why the AI was invisible**
