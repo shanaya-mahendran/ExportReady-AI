@@ -1,0 +1,58 @@
+{
+  "pack_id": "PACK-007",
+  "invoice_number": "SL-EXP-2026-1007",
+  "buyer_name": "Gentry PLC LLC",
+  "buyer_address": "76724 John Points Suite 969, New York, USA",
+  "exporter_name": "Serendib Leaf Exports (Pvt) Ltd",
+  "exporter_address": "Serendib Leaf Exports (Pvt) Ltd, 18 Ward Place, Colombo 07, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 2035,
+  "quantity_unit": "kg",
+  "package_count": 81,
+  "net_weight_kg": 2035.0,
+  "gross_weight_kg": 2156.5,
+  "currency": "GBP",
+  "total_value": 11729.76,
+  "line_items": [
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 741,
+      "unit": "kg",
+      "unit_price": 4.62,
+      "line_total": 3423.42
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 766,
+      "unit": "kg",
+      "unit_price": 6.58,
+      "line_total": 5040.28
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 211,
+      "unit": "kg",
+      "unit_price": 6.63,
+      "line_total": 1398.93
+    },
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 317,
+      "unit": "kg",
+      "unit_price": 5.89,
+      "line_total": 1867.13
+    }
+  ],
+  "invoice_date": "2026-11-13",
+  "ship_date": "2026-11-21",
+  "incoterm": "CFR",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "New York, USA",
+  "planted_errors": [
+    {
+      "type": "net_weight_mismatch",
+      "document": "packing_list"
+    }
+  ]
+}

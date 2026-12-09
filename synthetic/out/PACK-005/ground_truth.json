@@ -1,0 +1,53 @@
+{
+  "pack_id": "PACK-005",
+  "invoice_number": "SL-EXP-2026-1005",
+  "buyer_name": "Williams and Sons Inc",
+  "buyer_address": "31647 Martin Knoll Apt. 419, Hamburg, Germany",
+  "exporter_name": "Serendib Leaf Exports (Pvt) Ltd",
+  "exporter_address": "Serendib Leaf Exports (Pvt) Ltd, 18 Ward Place, Colombo 07, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 2162,
+  "quantity_unit": "kg",
+  "package_count": 86,
+  "net_weight_kg": 2162.0,
+  "gross_weight_kg": 2291.0,
+  "currency": "USD",
+  "total_value": 27882.1,
+  "line_items": [
+    {
+      "description": "Ceylon Silver Tips White Tea (Tea-Cat-E)",
+      "quantity": 1063,
+      "unit": "kg",
+      "unit_price": 20.2,
+      "line_total": 21472.6
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 257,
+      "unit": "kg",
+      "unit_price": 5.94,
+      "line_total": 1526.58
+    },
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 232,
+      "unit": "kg",
+      "unit_price": 6.06,
+      "line_total": 1405.92
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 610,
+      "unit": "kg",
+      "unit_price": 5.7,
+      "line_total": 3477.0
+    }
+  ],
+  "invoice_date": "2026-10-25",
+  "ship_date": "2026-10-31",
+  "incoterm": "CFR",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Hamburg, Germany",
+  "planted_errors": []
+}

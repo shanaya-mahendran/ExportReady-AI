@@ -1,0 +1,58 @@
+{
+  "pack_id": "PACK-010",
+  "invoice_number": "SL-EXP-2026-1010",
+  "buyer_name": "Moore-Smith Pty Ltd",
+  "buyer_address": "281 Skinner Parkways Apt. 252, Hamburg, Germany",
+  "exporter_name": "Ceylon Golden Tip (Pvt) Ltd",
+  "exporter_address": "Ceylon Golden Tip (Pvt) Ltd, 112 Galle Road, Colombo 03, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 1961,
+  "quantity_unit": "kg",
+  "package_count": 78,
+  "net_weight_kg": 1961.0,
+  "gross_weight_kg": 2078.0,
+  "currency": "USD",
+  "total_value": 16368.29,
+  "line_items": [
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 648,
+      "unit": "kg",
+      "unit_price": 6.19,
+      "line_total": 4011.12
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 662,
+      "unit": "kg",
+      "unit_price": 5.49,
+      "line_total": 3634.38
+    },
+    {
+      "description": "Ceylon Silver Tips White Tea (Tea-Cat-E)",
+      "quantity": 430,
+      "unit": "kg",
+      "unit_price": 16.95,
+      "line_total": 7288.5
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 221,
+      "unit": "kg",
+      "unit_price": 6.49,
+      "line_total": 1434.29
+    }
+  ],
+  "invoice_date": "2026-11-14",
+  "ship_date": "2026-11-19",
+  "incoterm": "CIF",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Hamburg, Germany",
+  "planted_errors": [
+    {
+      "type": "currency_mismatch",
+      "document": "commercial_invoice"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+*** COMMERCIAL INVOICE ***
+Exporter: Lanka Heritage Teas (Pvt) Ltd, 42 Vauxhall Street, Colombo 02, Sri Lanka
+Buyer / Consignee: Rodriguez Figueroa and Sanchez GmbH
+Invoice No: SL-EXP-2026-1001
+Invoice Date: 2026-10-16
+Ship Date: 2026-10-21
+Description Qty Unit Price Total (USD)
+Ceylon Black Tea BOPF Grade 804 kg 4.83 3883.32
+Ceylon Silver Tips White Tea 230 kg 17.08 3928.40
+TOTAL: USD 7811.72

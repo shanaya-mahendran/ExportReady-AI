@@ -1,0 +1,48 @@
+{
+  "pack_id": "PACK-006",
+  "invoice_number": "SL-EXP-2026-1006",
+  "buyer_name": "Jackson Daniel and Martin Inc",
+  "buyer_address": "8350 Lydia Valley Suite 641, New York, USA",
+  "exporter_name": "Ceylon Golden Tip (Pvt) Ltd",
+  "exporter_address": "Ceylon Golden Tip (Pvt) Ltd, 112 Galle Road, Colombo 03, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 2083,
+  "quantity_unit": "kg",
+  "package_count": 83,
+  "net_weight_kg": 2083.0,
+  "gross_weight_kg": 2207.5,
+  "currency": "EUR",
+  "total_value": 12690.61,
+  "line_items": [
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 964,
+      "unit": "kg",
+      "unit_price": 6.49,
+      "line_total": 6256.36
+    },
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 1119,
+      "unit": "kg",
+      "unit_price": 5.75,
+      "line_total": 6434.25
+    }
+  ],
+  "invoice_date": "2026-10-10",
+  "ship_date": "2026-10-16",
+  "incoterm": "CIF",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "New York, USA",
+  "planted_errors": [
+    {
+      "type": "package_count_mismatch",
+      "document": "packing_list"
+    },
+    {
+      "type": "currency_mismatch",
+      "document": "commercial_invoice"
+    }
+  ]
+}

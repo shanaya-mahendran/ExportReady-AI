@@ -1,0 +1,39 @@
+{
+  "pack_id": "PACK-001",
+  "invoice_number": "SL-EXP-2026-1001",
+  "buyer_name": "Rodriguez Figueroa and Sanchez GmbH",
+  "buyer_address": "181 Johnson Course, Rotterdam, Netherlands",
+  "exporter_name": "Lanka Heritage Teas (Pvt) Ltd",
+  "exporter_address": "Lanka Heritage Teas (Pvt) Ltd, 42 Vauxhall Street, Colombo 02, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 1034,
+  "quantity_unit": "kg",
+  "package_count": 41,
+  "net_weight_kg": 1034.0,
+  "gross_weight_kg": 1095.5,
+  "currency": "USD",
+  "total_value": 7811.72,
+  "line_items": [
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 804,
+      "unit": "kg",
+      "unit_price": 4.83,
+      "line_total": 3883.32
+    },
+    {
+      "description": "Ceylon Silver Tips White Tea (Tea-Cat-E)",
+      "quantity": 230,
+      "unit": "kg",
+      "unit_price": 17.08,
+      "line_total": 3928.4
+    }
+  ],
+  "invoice_date": "2026-10-16",
+  "ship_date": "2026-10-21",
+  "incoterm": "FOB",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Rotterdam, Netherlands",
+  "planted_errors": []
+}

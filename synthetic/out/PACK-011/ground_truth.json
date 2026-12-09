@@ -1,0 +1,55 @@
+{
+  "pack_id": "PACK-011",
+  "invoice_number": "SL-EXP-2026-1011",
+  "buyer_name": "Ashley Nielsen and Sellers Ltd",
+  "buyer_address": "0154 Brian Wells Apt. 171, Felixstowe, United Kingdom",
+  "exporter_name": "Lanka Heritage Teas (Pvt) Ltd",
+  "exporter_address": "Lanka Heritage Teas (Pvt) Ltd, 42 Vauxhall Street, Colombo 02, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 2122,
+  "quantity_unit": "kg",
+  "package_count": 85,
+  "net_weight_kg": 2122.0,
+  "gross_weight_kg": 2249.5,
+  "currency": "EUR",
+  "total_value": 12885.23,
+  "line_items": [
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 335,
+      "unit": "kg",
+      "unit_price": 6.38,
+      "line_total": 2137.3
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 1103,
+      "unit": "kg",
+      "unit_price": 6.47,
+      "line_total": 7136.41
+    },
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 684,
+      "unit": "kg",
+      "unit_price": 5.28,
+      "line_total": 3611.52
+    }
+  ],
+  "invoice_date": "2026-11-02",
+  "ship_date": "2026-11-07",
+  "incoterm": "EXW",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Felixstowe, United Kingdom",
+  "planted_errors": [
+    {
+      "type": "total_not_sum_of_lines",
+      "document": "commercial_invoice"
+    },
+    {
+      "type": "package_count_mismatch",
+      "document": "packing_list"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+BILL OF LADING
+Ref. Invoice: SL-EXP-2026-1003
+Date: 09/11/2026
+ShipDate 2026-11-12
+Gross-Weight 1420 kg
+Net.Wt. 1380 kg
+Packages=44
+Cargo quantity unknown

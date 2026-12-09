@@ -1,0 +1,44 @@
+{
+  "pack_id": "PACK-013",
+  "invoice_number": "SL-EXP-2026-1013",
+  "buyer_name": "Santos Kim and Holmes Ltd",
+  "buyer_address": "31509 Brianna Avenue, Melbourne, Australia",
+  "exporter_name": "Ceylon Golden Tip (Pvt) Ltd",
+  "exporter_address": "Ceylon Golden Tip (Pvt) Ltd, 112 Galle Road, Colombo 03, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 1062,
+  "quantity_unit": "kg",
+  "package_count": 42,
+  "net_weight_kg": 1062.0,
+  "gross_weight_kg": 1125.0,
+  "currency": "EUR",
+  "total_value": 5869.42,
+  "line_items": [
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 370,
+      "unit": "kg",
+      "unit_price": 4.81,
+      "line_total": 1779.7
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 692,
+      "unit": "kg",
+      "unit_price": 5.91,
+      "line_total": 4089.72
+    }
+  ],
+  "invoice_date": "2026-10-04",
+  "ship_date": "2026-10-14",
+  "incoterm": "FOB",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Melbourne, Australia",
+  "planted_errors": [
+    {
+      "type": "ship_date_before_invoice_date",
+      "document": "bill_of_lading"
+    }
+  ]
+}

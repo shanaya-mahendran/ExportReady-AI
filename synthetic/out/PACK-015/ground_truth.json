@@ -1,0 +1,58 @@
+{
+  "pack_id": "PACK-015",
+  "invoice_number": "SL-EXP-2026-1015",
+  "buyer_name": "Anderson Walls and Duncan Ltd",
+  "buyer_address": "76311 Gomez Loop Suite 010, Hamburg, Germany",
+  "exporter_name": "Lanka Heritage Teas (Pvt) Ltd",
+  "exporter_address": "Lanka Heritage Teas (Pvt) Ltd, 42 Vauxhall Street, Colombo 02, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 3234,
+  "quantity_unit": "kg",
+  "package_count": 129,
+  "net_weight_kg": 3234.0,
+  "gross_weight_kg": 3427.5,
+  "currency": "EUR",
+  "total_value": 18020.73,
+  "line_items": [
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 792,
+      "unit": "kg",
+      "unit_price": 6.5,
+      "line_total": 5148.0
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 834,
+      "unit": "kg",
+      "unit_price": 5.43,
+      "line_total": 4528.62
+    },
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 873,
+      "unit": "kg",
+      "unit_price": 5.02,
+      "line_total": 4382.46
+    },
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 735,
+      "unit": "kg",
+      "unit_price": 5.39,
+      "line_total": 3961.65
+    }
+  ],
+  "invoice_date": "2026-11-08",
+  "ship_date": "2026-11-11",
+  "incoterm": "CIF",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Hamburg, Germany",
+  "planted_errors": [
+    {
+      "type": "missing_document",
+      "document": "packing_list"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "seed": 42,
+  "category": "Ceylon Tea",
+  "packs": [
+    {
+      "pack_id": "PACK-001",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-002",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [],
+      "scan_noise_file": "commercial_invoice.pdf"
+    },
+    {
+      "pack_id": "PACK-003",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-004",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-005",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-006",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "package_count_mismatch",
+          "document": "packing_list"
+        },
+        {
+          "type": "currency_mismatch",
+          "document": "commercial_invoice"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-007",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "net_weight_mismatch",
+          "document": "packing_list"
+        }
+      ],
+      "scan_noise_file": "commercial_invoice.pdf"
+    },
+    {
+      "pack_id": "PACK-008",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "gross_less_than_net",
+          "document": "packing_list"
+        },
+        {
+          "type": "buyer_legal_suffix_difference",
+          "document": "bill_of_lading"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-009",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "invoice_number_typo",
+          "document": "bill_of_lading"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-010",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "currency_mismatch",
+          "document": "commercial_invoice"
+        }
+      ],
+      "scan_noise_file": "commercial_invoice.pdf"
+    },
+    {
+      "pack_id": "PACK-011",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "total_not_sum_of_lines",
+          "document": "commercial_invoice"
+        },
+        {
+          "type": "package_count_mismatch",
+          "document": "packing_list"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-012",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "buyer_legal_suffix_difference",
+          "document": "bill_of_lading"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-013",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "ship_date_before_invoice_date",
+          "document": "bill_of_lading"
+        }
+      ],
+      "scan_noise_file": null
+    },
+    {
+      "pack_id": "PACK-014",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "packing_list.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "quantity_unit_conflict",
+          "document": "bill_of_lading"
+        }
+      ],
+      "scan_noise_file": "commercial_invoice.pdf"
+    },
+    {
+      "pack_id": "PACK-015",
+      "files": [
+        "ground_truth.json",
+        "commercial_invoice.pdf",
+        "bill_of_lading.pdf"
+      ],
+      "planted_errors": [
+        {
+          "type": "missing_document",
+          "document": "packing_list"
+        }
+      ],
+      "scan_noise_file": null
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "evalSetId": "exportready_eval_set",
+  "name": "ExportReady ADK Pipeline Evaluation",
+  "evalCases": [
+    {
+      "evalId": "clean_pack",
+      "description": "Clean synthetic Ceylon Tea pack (invoice, packing list, bill of lading) with all fields matching.",
+      "initialSession": {
+        "organisationId": "11111111-1111-4111-8111-111111111111",
+        "documents": [
+          { "id": "doc-inv", "doc_type": "commercial_invoice" },
+          { "id": "doc-pl", "doc_type": "packing_list" },
+          { "id": "doc-bol", "doc_type": "bill_of_lading" }
+        ]
+      },
+      "expected": {
+        "issueCount": 0,
+        "criticalIssueCount": 0
+      }
+    },
+    {
+      "evalId": "one_planted_mismatch",
+      "description": "One planted package_count_mismatch on packing_list (45 cartons vs 40 on invoice and bill of lading).",
+      "initialSession": {
+        "organisationId": "11111111-1111-4111-8111-111111111111",
+        "documents": [
+          { "id": "doc-inv", "doc_type": "commercial_invoice" },
+          { "id": "doc-pl", "doc_type": "packing_list" },
+          { "id": "doc-bol", "doc_type": "bill_of_lading" }
+        ]
+      },
+      "expected": {
+        "issueFacts": ["package_count"],
+        "suggestedFixDocument": "doc-pl",
+        "confidence": "high"
+      }
+    },
+    {
+      "evalId": "disputed_weight",
+      "description": "Disputed net_weight_kg between Path A (1000 kg) and Path B (1120 kg) on commercial_invoice.",
+      "initialSession": {
+        "organisationId": "11111111-1111-4111-8111-111111111111",
+        "documents": [
+          { "id": "doc-inv", "doc_type": "commercial_invoice" },
+          { "id": "doc-pl", "doc_type": "packing_list" },
+          { "id": "doc-bol", "doc_type": "bill_of_lading" }
+        ]
+      },
+      "expected": {
+        "disputedFact": "net_weight_kg",
+        "canonicalValue": null
+      }
+    }
+  ]
+}

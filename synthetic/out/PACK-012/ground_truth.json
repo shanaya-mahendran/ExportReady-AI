@@ -1,0 +1,58 @@
+{
+  "pack_id": "PACK-012",
+  "invoice_number": "SL-EXP-2026-1012",
+  "buyer_name": "Cannon Anderson and Alvarez Inc",
+  "buyer_address": "8963 Jennifer Locks, Felixstowe, United Kingdom",
+  "exporter_name": "Ceylon Golden Tip (Pvt) Ltd",
+  "exporter_address": "Ceylon Golden Tip (Pvt) Ltd, 112 Galle Road, Colombo 03, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 3082,
+  "quantity_unit": "kg",
+  "package_count": 123,
+  "net_weight_kg": 3082.0,
+  "gross_weight_kg": 3266.5,
+  "currency": "USD",
+  "total_value": 29072.81,
+  "line_items": [
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 945,
+      "unit": "kg",
+      "unit_price": 4.73,
+      "line_total": 4469.85
+    },
+    {
+      "description": "Ceylon Silver Tips White Tea (Tea-Cat-E)",
+      "quantity": 1082,
+      "unit": "kg",
+      "unit_price": 17.16,
+      "line_total": 18567.12
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 396,
+      "unit": "kg",
+      "unit_price": 5.59,
+      "line_total": 2213.64
+    },
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 659,
+      "unit": "kg",
+      "unit_price": 5.8,
+      "line_total": 3822.2
+    }
+  ],
+  "invoice_date": "2026-10-27",
+  "ship_date": "2026-11-05",
+  "incoterm": "CFR",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Felixstowe, United Kingdom",
+  "planted_errors": [
+    {
+      "type": "buyer_legal_suffix_difference",
+      "document": "bill_of_lading"
+    }
+  ]
+}

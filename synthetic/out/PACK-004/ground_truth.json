@@ -1,0 +1,39 @@
+{
+  "pack_id": "PACK-004",
+  "invoice_number": "SL-EXP-2026-1004",
+  "buyer_name": "Blair PLC GmbH",
+  "buyer_address": "1849 Ray Squares, Jebel Ali, UAE",
+  "exporter_name": "Lanka Heritage Teas (Pvt) Ltd",
+  "exporter_address": "Lanka Heritage Teas (Pvt) Ltd, 42 Vauxhall Street, Colombo 02, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 1332,
+  "quantity_unit": "kg",
+  "package_count": 53,
+  "net_weight_kg": 1332.0,
+  "gross_weight_kg": 1411.5,
+  "currency": "GBP",
+  "total_value": 21689.82,
+  "line_items": [
+    {
+      "description": "Ceylon Earl Grey Loose Leaf (Tea-Cat-C)",
+      "quantity": 414,
+      "unit": "kg",
+      "unit_price": 5.87,
+      "line_total": 2430.18
+    },
+    {
+      "description": "Ceylon Silver Tips White Tea (Tea-Cat-E)",
+      "quantity": 918,
+      "unit": "kg",
+      "unit_price": 20.98,
+      "line_total": 19259.64
+    }
+  ],
+  "invoice_date": "2026-10-30",
+  "ship_date": "2026-11-06",
+  "incoterm": "FOB",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Jebel Ali, UAE",
+  "planted_errors": []
+}

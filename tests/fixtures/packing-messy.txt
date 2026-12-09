@@ -1,0 +1,9 @@
+PACKING   LIST
+Invoice   Number - SL-EXP-2026-1002
+Date 2026-11-03
+Shipment Date = 2026-11-09
+Qty : 1,250 kg
+Total Packages 50 cartons
+Net Weight = 1,250.50 kg
+Gross  Weight : 1320.75 kg
+TOTAL (EUR)  9200.10

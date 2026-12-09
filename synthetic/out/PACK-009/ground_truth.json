@@ -1,0 +1,44 @@
+{
+  "pack_id": "PACK-009",
+  "invoice_number": "SL-EXP-2026-1009",
+  "buyer_name": "Henderson Brown and James Ltd",
+  "buyer_address": "480 Erin Plain Suite 514, Hamburg, Germany",
+  "exporter_name": "Highland Estate Teas (Pvt) Ltd",
+  "exporter_address": "Highland Estate Teas (Pvt) Ltd, 75 Peradeniya Road, Kandy, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 1306,
+  "quantity_unit": "kg",
+  "package_count": 52,
+  "net_weight_kg": 1306.0,
+  "gross_weight_kg": 1384.0,
+  "currency": "EUR",
+  "total_value": 7431.96,
+  "line_items": [
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 978,
+      "unit": "kg",
+      "unit_price": 6.1,
+      "line_total": 5965.8
+    },
+    {
+      "description": "Ceylon Black Tea BOPF Grade (Tea-Cat-A)",
+      "quantity": 328,
+      "unit": "kg",
+      "unit_price": 4.47,
+      "line_total": 1466.16
+    }
+  ],
+  "invoice_date": "2026-10-16",
+  "ship_date": "2026-10-19",
+  "incoterm": "CIF",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Hamburg, Germany",
+  "planted_errors": [
+    {
+      "type": "invoice_number_typo",
+      "document": "bill_of_lading"
+    }
+  ]
+}

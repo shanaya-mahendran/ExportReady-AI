@@ -1,0 +1,39 @@
+{
+  "pack_id": "PACK-002",
+  "invoice_number": "SL-EXP-2026-1002",
+  "buyer_name": "Hall PLC Inc",
+  "buyer_address": "386 Shane Harbors, Hamburg, Germany",
+  "exporter_name": "Ceylon Golden Tip (Pvt) Ltd",
+  "exporter_address": "Ceylon Golden Tip (Pvt) Ltd, 112 Galle Road, Colombo 03, Sri Lanka",
+  "product_description": "Ceylon Tea Assortment (Bulk & Loose Leaf)",
+  "quantity": 968,
+  "quantity_unit": "kg",
+  "package_count": 39,
+  "net_weight_kg": 968.0,
+  "gross_weight_kg": 1026.5,
+  "currency": "EUR",
+  "total_value": 6115.88,
+  "line_items": [
+    {
+      "description": "Ceylon Green Tea Young Hyson (Tea-Cat-B)",
+      "quantity": 548,
+      "unit": "kg",
+      "unit_price": 6.01,
+      "line_total": 3293.48
+    },
+    {
+      "description": "Ceylon Cinnamon Spiced Tea (Tea-Cat-D)",
+      "quantity": 420,
+      "unit": "kg",
+      "unit_price": 6.72,
+      "line_total": 2822.4
+    }
+  ],
+  "invoice_date": "2026-11-07",
+  "ship_date": "2026-11-13",
+  "incoterm": "FOB",
+  "transport_mode": "Sea Freight",
+  "port_of_loading": "Colombo, Sri Lanka",
+  "port_of_discharge": "Hamburg, Germany",
+  "planted_errors": []
+}
